@@ -2,6 +2,7 @@
 
 ## Architecture
 
+- [How It All Works](How-does-it-all-work)
 - [Models](Models)
 - [Network Federation Views](Network)
 - [Routes](Routes)
@@ -15,11 +16,9 @@
 - [Data](Data)
 - [Views](Views)
 - [Utilities](Utils)
+- [FAQ](FAQ)
 
 ## Quick Links
 
 - [Pet Model](Models#class-petmodel)
 - [Pet Systems](Systems#class-petsimulationsystem)
-- [API Routes](Routes#routes)
-
-## FAQ

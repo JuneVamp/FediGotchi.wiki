@@ -1,16 +1,17 @@
 # How It All Works
 
-This page hopes explains how FediGotchi works from start to finish.
+This page explains how FediGotchi works from start to finish.
 
 ## Contents
-- Main Parts
-- what happens when the server starts
-- what happens each simulation tick
-- how does pet start an activity
-- how a pet chooses an activiy
-- how a partner activity works
-- how a solo activity works
-- how are activity ticks progressed
+- [The Main Parts](#the-main-parts)
+- [What Happens When the Server Starts](#what-happens-when-the-server-starts)
+- [What Happens On Each Simulation Tick](#what-happens-on-each-simulation-tick)
+- [How a Pet Starts an Activity](#how-does-pet-start-activity)
+- [How a Pet Chooses an Activity](#how-a-pet-chooses-an-activity)
+- [How a Partner Activity Works](#how-a-partner-activity-works)
+- [How a Solo Activity Works](#how-a-solo-activity-works)
+- [How an Activity Sends Progress](#how-an-activity-sends-progress)
+- [How an API Request Moves Through the Server](#how-an-api-request-moves-through-the-server)
 
 
 
@@ -45,7 +46,7 @@ It starts the simulation ticker.
 
 It also serves files from the `public` directory.
 
-See [App wiki](app) for details.
+See [Application](app) for details.
 
 ### `Simulation`
 
@@ -102,9 +103,9 @@ See [Routes](Routes).
 4. `Simulation` creates pets
 5. `Simulation` starts the ticker
 
-Each pet is a [PetModel](Models#class-petmodel) and creates its own [pet systems](Systems)
+Each pet is a [PetModel](Models#class-petmodel) and creates its own [pet systems](Systems).
 
-The pet receives an `EnvironmentFV` for its environment. The pet uses this environment's serverURL for its own serverURL ([see note here](Models#methods-1))
+The pet receives an `EnvironmentFV` for its environment. The pet uses this environment's server URL when it creates its own federation views. See [EnvironmentModel](Models#class-environmentmodel).
 
 The environment stores a `PetFV` for the pet.
 This creates the connection:
@@ -134,15 +135,15 @@ that are not doing an activity.
 
 Activities are also ticked.
 
-`ActivityModel.tick()` increases the activity progress and sends progress to every participant through a [federation view](Network#class-petfv) contained in [entities involved](Models#properties).
+`ActivityModel.tick()` increases the activity progress and sends progress to every participant through a [federation view](Network#class-petfv). The participants are stored in [ActivityModel](Models#class-activitymodel).
 
 When the activity reaches `maxTicks`, `ActivityModel.finished()` runs.
 The activity then calls its completion callbacks (which includes notifying the pet and users involved that activity is completed)
 
 ## How does pet start activity
-After a tick happens, the pet checks if a threshold is reached, [pet decision system](Systems#class-petdecisionsystem) is asked to call the corrosponding activity.
+After a tick happens, the pet checks if a threshold is reached. The [pet decision system](Systems#class-petdecisionsystem) is then asked to call the corresponding activity.
 
-For example, a pet with boredom < 20 can trigger the call of `bored_start_activity()` check `STAT_THRESHOLDS` in [pet constants](Systems#class-petconstants)
+For example, a pet with low boredom can trigger `bored_start_activity()`. The thresholds are stored in [pet constants](Systems#class-petconstants).
 
 
 ## How a Pet Chooses an Activity
@@ -290,3 +291,5 @@ For example, to get a pet:
 The server sends views instead of sending complete models keeping private or internal model state inside the server.
 
 See [Views](Views).
+
+For common questions, see the [FAQ](FAQ).
