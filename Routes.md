@@ -5,7 +5,7 @@ Each route has a corresponding function in the relevant [Federation View](Networ
 
 ## Formats
 Each route will always return in json format of 
-```json
+```text
 {
 accepted : Boolean,
 message : String,
