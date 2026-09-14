@@ -80,7 +80,7 @@ Federation Views of a model calls the corrsponding [API route](Routes#routes) it
 #### Methods
 
 - `constructor(id, serverURL)`: Creates a pet federation view.
-- `getView()`: Retrieves the remote pet view.
+- `getView()`: Retrieves the remote [pet view](Views#interface-petview).
 - `setEnvironment(environmentFV)`: Requests that the remote pet change environments.
 - `activityRequest(activityFV, partnerFV)`: Sends an activity request to the remote pet.
 - `activityTick(activityFV)`: Sends an activity progress tick to the remote pet.

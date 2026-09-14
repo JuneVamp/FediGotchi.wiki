@@ -1,41 +1,40 @@
 # Pet Systems
 
-## [`src/systems/pet/petActivitySystem.ts`](Systems#srcsystemspetpetactivitysystemts)
+## Class `petActivityStatistics`
+Source : `src/systems/pet/petActivitySystem.ts`
 
-**Purpose:** Tracks a pet's activity state, activity selection sources, current or reserved activity, and activity statistics.
+simple pet's activity counts and summary statistics.
 
-### Class `petActivityStatistics`
-
-**Description:** Aggregates a pet's activity counts and summary statistics.
-
-#### Properties
+### Properties
 
 - `activityCounts`: Number of times each activity ID has been recorded.
 - `statistics`: Most recent, most common, and least common activity summary.
 - `activityHistory20`: Reserved history collection for the pet's recent activities.
 
-#### Methods
+### Methods
 
 - `addNewActivity(activity, partner)`: Records an activity, updates counts, and recalculates summary statistics.
 
-### Enum `petActivityState`
+## Enum `petActivityState`
+Source : `src/systems/pet/petActivitySystem.ts`
 
-**Description:** Defines the lifecycle states used by a pet's activity system.
+Defines the lifecycle states used by the activitySystem.
 
 - `idle`: Pet is not currently seeking or doing an activity.
 - `findingNewActivity`: Pet is selecting a new activity.
 - `doingActivity`: Pet is currently performing an activity.
 - `waitingForActivityResponse`: Pet is waiting for a partner response.
-- `reservedForActivity`: Pet has reserved an activity slot.
+- `reservedForActivity`: Pet has reserved an activity slot. (useless for now)
 
-### Class `petActivitySystem`
+## Class `petActivitySystem`
+Source : `src/systems/pet/petActivitySystem.ts`
 
-**Description:** Controls the pet's activity state machine and current/reserved activity references.
+Controls the pet's activity state machine and current/reserved activity references.
 
-#### Properties
+### Properties
 
 - `model`: Pet model controlled by this system.
-- `knownPetxPetActivities`: Activities the pet can perform with another pet without an item.
+- `knownPetxPetActivities`: Activities the pet can perform with another pet without an item (initalized based on [data file](Data)).
 - `state`: Current pet activity state.
 - `currentActivity`: Activity currently being performed.
 - `currentActivityPartner`: Partner for the current activity.
@@ -43,46 +42,46 @@
 - `reservedActivityPartner`: Partner associated with the reserved activity.
 - `statistics`: Activity statistics tracker for the pet.
 
-#### Methods
+### Methods
 
-- `findingNewActivity()`: Changes the pet state to activity discovery.
-- `onActivityTick(activityModel)`: Accepts a tick notification for an activity.
-- `constructor(model)`: Initializes the system and loads known pet-to-pet activities.
+- `constructor(model)`: Initializes the system.
 - `getPossibleActivities()`: Combines environment-item activities with known pet-to-pet activities.
 - `startActivity(activity, partner)`: Sets the pet to doing an activity.
 - `awaitActivity(activity, partner)`: Reserves an activity while waiting for a partner response.
-- `deleteAwaitingActivity()`: Requests deletion of the reserved remote activity.
+- `deleteAwaitingActivity()`: Requests deletion of the reserved remote activity through [the FV](Network#class-activityfv).
 - `awaitingActivityRejected()`: Clears the reservation and returns the pet to idle.
 - `startAwaitingActivity()`: Promotes the reserved activity to the current activity.
 - `onActivityFinished(activityFV)`: Clears current activity state and returns the pet to idle.
 - `getCurrentActivity()`: Returns current activity and partner federation views, using empty views when unavailable.
+- `findingNewActivity()`: Changes the pet state to `findingNewActivity`
+- `onActivityTick(activityModel)`: Accepts a tick notification for an activity.
 
-## [`src/systems/pet/petCommunicationSystem.ts`](Systems#srcsystemspetpetcommunicationsystemts)
+
+## Class `petCommunicationSystem`
+Source: `src/systems/pet/petCommunicationSystem.ts`
 
 **Purpose:** Sends activity requests to remote pets and handles acceptance, rejection, unavailability, and timeout responses.
 
-### Class `petCommunicationSystem`
-
 **Description:** Communication coordinator for pet-to-pet activity requests.
 
-#### Properties
+### Properties
 
 - `model`: Pet model that owns this communication system.
 
-#### Methods
+### Methods
 
 - `constructor(model)`: Stores the owning pet model.
 - `sendActivityRequest(activityFV, partner)`: Sends a request with a five-second timeout and updates the local activity state from the response.
 
-## [`src/systems/pet/petConstants.ts`](Systems#srcsystemspetpetconstantsts)
+
+## Class `petConstants`
+Source: `src/systems/pet/petConstants.ts`
 
 **Purpose:** Stores configurable pet relationship decay, stat thresholds, and per-tick stat changes.
 
-### Class `petConstants`
-
 **Description:** Default behavior constants used by the pet simulation and decision systems.
 
-#### Properties
+### Properties
 
 - `ENTITY_RELATIONSHIP_DECAY_PER_TICK`: Entity relationship decay applied each simulation tick.
 - `ACTIVITY_RELATIONSHIP_DECAY_PER_TICK`: Activity relationship decay applied each simulation tick.
@@ -91,19 +90,19 @@
 - `STAT_THRESHOLDS`: Mapping from threshold function names to stat conditions.
 - `PER_TICK_STAT_CHANGES`: Stat changes applied during each idle simulation tick.
 
-## [`src/systems/pet/petDecisionSystem.ts`](Systems#srcsystemspetpetdecisionsystemts)
+
+## Class `petDecisionSystem`
+Source: `src/systems/pet/petDecisionSystem.ts`
 
 **Purpose:** Chooses pet activities and partners, responds to incoming activity requests, and triggers behavior from stat thresholds.
 
-### Class `petDecisionSystem`
-
 **Description:** Pet behavior and activity-selection coordinator.
 
-#### Properties
+### Properties
 
 - `model`: Pet model controlled by the decision system.
 
-#### Methods
+### Methods
 
 - `constructor(model)`: Stores the owning pet model.
 - `onPartnerAcceptedActivity()`: Hook for decision updates after a partner accepts an activity.
@@ -120,39 +119,39 @@
 - `triggerStatThresholdBasedFunction(functionName)`: Invokes a decision method whose name matches a configured stat threshold.
 - `bored_start_activity(petDecisionSystem)`: Starts activity discovery when the pet is idle and bored.
 
-## [`src/systems/pet/petRelationshipSystem.ts`](Systems#srcsystemspetpetrelationshipsystemts)
+
+## Class `petRelationshipSystem`
+Source: `src/systems/pet/petRelationshipSystem.ts`
 
 **Purpose:** Stores relationship values associated with activities and remote entities.
 
-### Class `petRelationshipSystem`
-
 **Description:** Relationship state holder for one pet.
 
-#### Properties
+### Properties
 
 - `model`: Pet model that owns the relationship system.
 - `activityRelationshipDict`: Relationship values keyed by activity name.
 - `entityRelationshipDict`: Relationship values keyed by entity unique ID.
 
-#### Methods
+### Methods
 
 - `constructor(model)`: Stores the owning pet model.
 
-## [`src/systems/pet/petSimulationSystem.ts`](Systems#srcsystemspetpetsimulationsystemts)
+
+
+## Class `petSimulationSystem`
+Source: `src/systems/pet/petSimulationSystem.ts`
 
 **Purpose:** Advances pet statistics, applies activity effects, decays relationships, and evaluates stat thresholds.
-
-### Class `petSimulationSystem`
-
 **Description:** Per-tick simulation engine for pet stats and behavior triggers.
 
-#### Properties
+### Properties
 
 - `model`: Pet model controlled by the simulation system.
 - `tickCount`: Number of idle simulation ticks processed.
 - `stats`: Current boredom, hunger, energy, and happiness values.
 
-#### Methods
+### Methods
 
 - `constructor(model)`: Stores the owning pet model.
 - `tick()`: Increments the tick count and applies per-tick changes.
