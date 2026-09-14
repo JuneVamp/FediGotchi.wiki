@@ -1,10 +1,7 @@
-# `src/simulation.ts`
-
-**Purpose:** Owns the in-memory simulation state and coordinates initialization and periodic pet and activity updates.
-
 ## Class `Simulation`
+Source: `src/simulation.ts`
 
-**Description:** Central simulation manager for pets, environments, activities, server configuration, and the simulation ticker.
+Central simulation manager for pets, environments, activities, server configuration, and the simulation ticker.
 
 ### Properties
 
@@ -25,6 +22,3 @@
 - `addNewPet(petName, environmentFV, imageSrc)`: Adds a uniquely named pet and registers it with the target environment.
 - `addNewEnvironment(environmentName, imageSrc, itemList)`: Adds a uniquely named environment with optional image and items.
 - `startSimulationTicker()`: Starts the interval that ticks idle pets and active activities.
-
-
-

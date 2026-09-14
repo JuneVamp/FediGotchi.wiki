@@ -4,10 +4,9 @@ Views are primarily used to flatten and manage the amount of data shared through
 
 These are especially important when communicating using the [API endpoints](Routes#formats), as they control what data is sent and received while keeping the model as complex as needed.
 
-## [`src/views/activityView.ts`](Views#srcviewsactivityviewts)
 
-
-### Interface `ActivityView`
+## Interface `ActivityView`
+Source: `src/views/activityView.ts`
 
 - `name`: Activity name.
 - `FV`: Optional federation view.
@@ -19,10 +18,10 @@ These are especially important when communicating using the [API endpoints](Rout
 - `status`: Activity lifecycle state.
 - `progress`: Completed activity ticks.
 
-## [`src/views/environmentView.ts`](Views#srcviewsenvironmentviewts)
 
 
-### Interface `EnvironmentView`
+## Interface `EnvironmentView`
+Source: `src/views/environmentView.ts`
 
 - `name`: Environment name.
 - `imageSrc`: Optional environment image path.
@@ -30,10 +29,10 @@ These are especially important when communicating using the [API endpoints](Rout
 - `FV`: [EnvironmentFV](Network#class-environmentfv).
 - `petsFV`: [PetFV](Network#class-petfv) references in the environment.
 
-## [`src/views/itemView.ts`](Views#srcviewsitemviewts)
 
 
-### Interface `ItemView`
+## Interface `ItemView`
+Source: `src/views/itemView.ts`
 
 - `name`: Item name.
 - `imageSrc`: Optional item image path.
@@ -41,10 +40,10 @@ These are especially important when communicating using the [API endpoints](Rout
 - `numUsers`: Supported user count range.
 - `activityName`: Optional activity enabled by the item.
 
-## [`src/views/petView.ts`](Views#srcviewspetviewts)
 
 
-### Interface `PetView`
+## Interface `PetView`
+Source: `src/views/petView.ts`
 
 - `name`: Pet name.
 - `FV`: [PetFV](Network#class-petfv).

@@ -1,5 +1,4 @@
-
-## `src/serverConfig.ts`
+# `src/serverConfig.ts`
 
 **Purpose:** Defines the default server URL and port used by the application.
 

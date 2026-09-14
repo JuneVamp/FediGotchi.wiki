@@ -1,8 +1,8 @@
-## `src/utils.ts`
+# `src/utils.ts`
 
 **Purpose:** Provides random-selection, string, file-output, and JSON-response helpers.
 
-### Functions
+## Functions
 
 - `weighted_random(options)`: Selects an item from weighted options using cumulative probability.
 - `getRandomInt(min, max)`: Returns a random integer with an inclusive minimum and exclusive maximum.
