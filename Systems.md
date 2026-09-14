@@ -88,6 +88,9 @@ Source: `src/systems/pet/petConstants.ts`
 - `BOREDOM_LOW_THRESHOLD`: Boredom value that can trigger a decision-system function.
 - `SOLO_ACTIVITY_WILLINGNESS_THRESHOLD`: Random threshold used to decide whether a pet performs an activity alone.
 - `STAT_THRESHOLDS`: Mapping from threshold function names to stat conditions.
+> [!NOTE]
+> this is how to trigger functions in [decision system](#class-petdecisionsystem) based on `low` or `high` thresholds.
+> the bored_start_activity() is triggered like this
 - `PER_TICK_STAT_CHANGES`: Stat changes applied during each idle simulation tick.
 
 
