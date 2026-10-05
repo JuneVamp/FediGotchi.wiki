@@ -1,6 +1,6 @@
 # How It All Works
 
-This page explains how FediGotchi works from start to finish.
+This page explains how FediGotchi works.
 
 ## Contents
 - [The Main Parts](#the-main-parts)
@@ -14,8 +14,7 @@ This page explains how FediGotchi works from start to finish.
 - [How an API Request Moves Through the Server](#how-an-api-request-moves-through-the-server)
 
 
-
-The short version is:
+Overview diagram:
 
 ```text
 app.tsx
