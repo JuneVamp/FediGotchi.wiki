@@ -4,6 +4,8 @@ Welcome to the **FediGotchi wiki!**
 
 This wiki documents the project so that the codebase is easier to understand, navigate, and modify.
 
+It is recomended to start at [explainations section](../How-does-it-all-work)
+
 ## Wiki Sections
 
 - [Models](Models): In-memory entities and simulation state.
